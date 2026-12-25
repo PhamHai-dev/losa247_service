@@ -52,7 +52,7 @@ export function getCrmPageData(en = false) {
         ],
         primaryCta: 'Book a 1:1 live demo',
         secondaryCta: 'Explore 6-step flow',
-        watchLiveLabel: 'Watch 73s live walkthrough',
+        watchLiveLabel: 'Watch 35s full 12-module tour',
         browserTitle: 'crm.losa247.vn — LosaCRM Live Workspace',
         livePill: 'Real product preview',
       },
@@ -468,8 +468,8 @@ export function getCrmPageData(en = false) {
       cases: {
         eyebrow: 'REAL-WORLD DEPLOYMENT SCENARIOS',
         title: 'How teams turn chaos into predictable revenue',
-        subtitle: 'Representative operating transformations powered by LosaCRM modules — watch the 73-second live app walkthrough anytime.',
-        liveDemoCta: 'Watch 73s Live App Walkthrough',
+        subtitle: 'Representative operating transformations powered by LosaCRM modules — watch the 35-second full 12-module walkthrough anytime.',
+        liveDemoCta: 'Watch 35s Full 12-Module Tour',
         items: [
           {
             industry: 'Education & Language Center',
@@ -528,7 +528,7 @@ export function getCrmPageData(en = false) {
       ],
       primaryCta: 'Đặt lịch Demo 1:1',
       secondaryCta: 'Xem luồng 6 bước',
-      watchLiveLabel: 'Xem video thao tác thật (73s)',
+      watchLiveLabel: 'Xem tour đầy đủ 12 phân hệ (35s)',
       browserTitle: 'crm.losa247.vn — Giao diện LosaCRM thực tế',
       livePill: 'Giao diện sản phẩm thật',
     },
@@ -944,8 +944,8 @@ export function getCrmPageData(en = false) {
     cases: {
       eyebrow: 'TÌNH HUỐNG ỨNG DỤNG THỰC TẾ',
       title: 'Cách các đội ngũ biến dữ liệu rời rạc thành doanh thu thật',
-      subtitle: 'Những bài toán vận hành điển hình giải quyết trực tiếp bằng các phân hệ của LosaCRM — bạn có thể xem ngay bản ghi thao tác thực tế 73 giây.',
-      liveDemoCta: 'Xem Video thao tác thật trên App (73s)',
+      subtitle: 'Những bài toán vận hành điển hình giải quyết trực tiếp bằng các phân hệ của LosaCRM — bạn có thể xem ngay tour đầy đủ 12 phân hệ (35 giây).',
+      liveDemoCta: 'Xem Tour đầy đủ 12 phân hệ (35s)',
       items: [
         {
           industry: 'Tuyển sinh & Trung tâm đào tạo',
