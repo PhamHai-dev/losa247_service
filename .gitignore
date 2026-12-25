@@ -1,4 +1,4 @@
-﻿### === Dependencies === ###
+### === Dependencies === ###
 node_modules/
 
 ### === Environment / Secrets === ###
@@ -48,6 +48,4 @@ backend/private/chat-images/*
 
 # Keep fallback interface images available after deployment.
 !backend/public/images/blog-image/blog-fallback.png
-!backend/public/images/logo-image/home-hero-main.png
-!backend/public/images/logo-image/home-hero-bot.png
 !backend/public/images/logo-image/default-logo.png

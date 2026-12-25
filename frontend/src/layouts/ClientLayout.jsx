@@ -435,24 +435,24 @@ export function ClientLayout() {
                 <NavLink to={localizedPath('/giai-phap/chatbot')} className="dropdown-item">
                   <div className="dropdown-icon" style={{ backgroundColor: '#eff6ff', color: '#3b82f6' }}><Bot size={20} /></div>
                   <div className="dropdown-text">
-                    <h4>Chatbot AI</h4>
-                    <p>Tự động hóa hội thoại, chăm sóc khách hàng 24/7</p>
+                    <h4>{locale === 'en' ? 'AI Chatbot' : 'Chatbot AI'}</h4>
+                    <p>{locale === 'en' ? 'Automate conversations and 24/7 customer care' : 'Tự động hóa hội thoại, chăm sóc khách hàng 24/7'}</p>
                   </div>
                 </NavLink>
                 <div className="dropdown-divider"></div>
-                <NavLink to="/giai-phap/crm" className="dropdown-item">
+                <NavLink to={localizedPath('/giai-phap/crm')} className="dropdown-item">
                   <div className="dropdown-icon" style={{ backgroundColor: '#eff6ff', color: '#3b82f6' }}><BarChart2 size={20} /></div>
                   <div className="dropdown-text">
-                    <h4>CRM</h4>
-                    <p>Quản lý khách hàng tập trung, tăng hiệu quả bán hàng</p>
+                    <h4>LosaCRM</h4>
+                    <p>{locale === 'en' ? 'AI-powered CRM from lead intake to reconciled revenue' : 'Quản lý khách hàng tập trung, đối soát doanh thu & 8 trợ lý AI'}</p>
                   </div>
                 </NavLink>
                 <div className="dropdown-divider"></div>
-                <NavLink to="/giai-phap/marketing" className="dropdown-item">
+                <NavLink to={localizedPath('/giai-phap/marketing')} className="dropdown-item">
                   <div className="dropdown-icon" style={{ backgroundColor: '#eff6ff', color: '#3b82f6' }}><Send size={20} /></div>
                   <div className="dropdown-text">
                     <h4>Marketing Automation</h4>
-                    <p>Tối ưu chiến dịch, nuôi dưỡng khách hàng tự động</p>
+                    <p>{locale === 'en' ? 'Optimize campaigns and nurture customers automatically' : 'Tối ưu chiến dịch, nuôi dưỡng khách hàng tự động'}</p>
                   </div>
                 </NavLink>
               </div>

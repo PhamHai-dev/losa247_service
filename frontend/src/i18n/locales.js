@@ -10,6 +10,7 @@ export const LOCALE_META = Object.freeze({
 const STATIC_ROUTE_PAIRS = Object.freeze([
   { vi: '/', en: '/en' },
   { vi: '/giai-phap/chatbot', en: '/en/solutions/chatbot' },
+  { vi: '/giai-phap/crm', en: '/en/solutions/crm' },
   { vi: '/bang-gia', en: '/en/pricing' },
   { vi: '/blog', en: '/en/blog' },
   { vi: '/dang-nhap', en: '/en/login' },

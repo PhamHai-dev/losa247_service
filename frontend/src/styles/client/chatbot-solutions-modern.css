@@ -32,6 +32,11 @@
     flex: none
 }
 
+.csp-page .client-hero__proof svg {
+    width: 17px;
+    height: 17px
+}
+
 .csp-shell {
     width: 100%;
     max-width: 1536px;
