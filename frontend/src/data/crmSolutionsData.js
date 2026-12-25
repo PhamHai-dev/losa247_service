@@ -442,7 +442,7 @@ export function getCrmPageData(en = false) {
           },
         ],
         footnote: 'Transparent implementation: free CSV template preparation, 1:1 live demo with your real workflow and hands-on online training included.',
-        viewAllPricing: 'View Losa pricing page',
+        viewAllPricing: 'View detailed CRM pricing',
       },
       rollout: {
         eyebrow: 'STRUCTURED ROLLOUT & ENTERPRISE SECURITY',
@@ -918,7 +918,7 @@ export function getCrmPageData(en = false) {
         },
       ],
       footnote: 'Cam kết minh bạch: Hỗ trợ chuẩn hóa file nhập từ Excel, Demo 1:1 theo dữ liệu mẫu của ngành và đào tạo online cho đội ngũ khi triển khai.',
-      viewAllPricing: 'Xem trang Bảng giá Losa',
+      viewAllPricing: 'Xem bảng giá CRM chi tiết',
     },
     rollout: {
       eyebrow: 'LỘ TRÌNH TRIỂN KHAI 5 BƯỚC & BẢO MẬT RBAC',
@@ -981,6 +981,154 @@ export function getCrmPageData(en = false) {
         { _id: 'crm-security', question: 'Làm sao chống thất thoát dữ liệu khách hàng khi nhân viên kinh doanh nghỉ việc?', answer: 'Quản trị viên thiết lập ma trận 28 quyền RBAC (khóa quyền xuất/xóa dữ liệu), bật che SĐT tự động trong Hộp thư và dùng tính năng Cần chia lại / Giao quyền tạm thời để chuyển giao toàn bộ Lead chỉ trong 1 cú bấm.' },
         { _id: 'crm-channels', question: 'LosaCRM kết nối sẵn với những nền tảng quảng cáo và nhắn tin nào?', answer: 'Hệ thống tích hợp sẵn Meta Ads, TikTok Ads, Google Ads, Meta Lead Forms, Pancake Chat, Pancake POS và Zalo OA; đồng thời mở REST API, Webhook và chuẩn Official Remote MCP cho hệ thống nội bộ.' },
         { _id: 'crm-timeline', question: 'Triển khai LosaCRM cho đội ngũ 10–50 nhân sự mất bao lâu?', answer: 'Nhờ 4 mẫu quy trình ngành có sẵn (Tuyển sinh, B2B, Bán lẻ, Bán hàng chung) và Checklist khởi tạo tích hợp, đa số doanh nghiệp có thể vận hành chính thức trong 1–2 tuần.' },
+      ],
+    },
+  }
+}
+
+export function getCrmPricingPageData(en = false) {
+  const base = getCrmPageData(en)
+
+  if (en) {
+    return {
+      seo: {
+        title: 'LosaCRM Pricing — Flexible Plans for Every Sales Team',
+        description: 'Compare LosaCRM Starter, Growth and Enterprise plans clearly. Start lean with Zero-Leakage CRM discipline and scale smoothly to 8 AI agents and 28 RBAC permissions.',
+      },
+      hero: {
+        badge: 'Transparent LosaCRM Pricing · Flexible Scaling',
+        titlePrefix: 'Choose the right ',
+        titleAccent: 'LosaCRM plan',
+        titleSuffix: ' for your team',
+        lead: 'Start with disciplined lead & pipeline management, then unlock 8 specialized AI agents, voucher-verified revenue reconciliation and 28 RBAC controls as you grow.',
+        proofs: [
+          'Free CSV/Excel data onboarding support',
+          '1:1 live demo with your real workflow',
+          'Hands-on online training included',
+        ],
+        primaryCta: 'Get tailored quote',
+        secondaryCta: 'Compare plans below',
+        visualCards: [
+          { value: '16 Modules', label: 'End-to-end CRM & Ops' },
+          { value: '8 AI Agents', label: 'Read-only & Proposal-first' },
+          { value: '28 RBAC Rules', label: 'Enterprise data protection' },
+        ],
+      },
+      plansMeta: [
+        { teamSize: 'Recommended for 5–15 users', iconKey: 'starter' },
+        { teamSize: 'Recommended for 15–50 users', iconKey: 'growth' },
+        { teamSize: '50+ users · Multi-branch', iconKey: 'enterprise' },
+      ],
+      pricing: {
+        ...base.pricing,
+        viewSolutionLabel: 'Explore full LosaCRM product features',
+      },
+      planMatrix: {
+        eyebrow: 'PACKAGE FEATURE MATRIX',
+        title: 'Compare capabilities across Starter, Growth & Enterprise',
+        subtitle: 'See clearly which modules, AI agents, integrations and security controls are included in each tier.',
+        headers: ['Capability / Module', 'Starter', 'Growth', 'Enterprise'],
+        rows: [
+          ['Leads 360°, Pipeline Kanban (L0–L8), Tasks & Products', true, true, true],
+          ['4 built-in industry templates & customizable Stage Gates', true, true, true],
+          ['Unfinished Needs (Zero-Leakage) & Follow-through score', true, true, true],
+          ['CSV import & Duplicate profile detection / merge', true, true, true],
+          ['Omnichannel Inbox, Pancake Chat/POS & Zalo OA sync', false, true, true],
+          ['Revenue Intelligence (Voucher reconciliation & Attribution)', false, true, true],
+          ['Operations Center, SLA alerts & Natural-language rules', false, true, true],
+          ['8 Specialized AI Agents, 6-layer memory & Knowledge Base', false, true, true],
+          ['28-Permission RBAC, Discount caps & Emergency Kill Switch', 'Basic roles', 'Standard RBAC', 'Full 28 permissions'],
+          ['REST API, Webhook, Official Remote MCP & HubSpot migration', 'CSV export', 'Webhook & API', 'Full API + Remote MCP'],
+          ['Implementation & onboarding support', 'Online training', '1:1 setup + training', 'Dedicated engineer'],
+        ],
+      },
+      marketCompare: {
+        eyebrow: 'WHY UPGRADE TO LOSACRM',
+        title: 'Compare against spreadsheets & traditional CRM',
+        subtitle: 'Evaluate total operational clarity before choosing your system.',
+      },
+      faq: {
+        eyebrow: 'CRM PRICING FAQ',
+        title: 'Common questions about LosaCRM plans & rollout',
+        intro: 'Everything you need to know about team sizing, upgrading plans, onboarding support and data migration.',
+        fallback: [
+          { _id: 'crm-price-1', question: 'How is LosaCRM pricing calculated for our business?', answer: 'Pricing scales flexibly by active user count and selected tier (Starter, Growth or Enterprise). Request a quick quote so we can estimate exact annual cost with zero hidden fees.' },
+          { _id: 'crm-price-2', question: 'Can we start with Starter and upgrade to Growth or Enterprise later?', answer: 'Yes. All customer records, pipeline history, tasks and settings remain intact when upgrading — you simply unlock AI Agents, Revenue Intelligence or full RBAC seamlessly.' },
+          { _id: 'crm-price-3', question: 'Are data import and staff training included?', answer: 'Yes. Every deployment includes CSV template guidance, duplicate cleanup assistance and online role-based training for Sales, Managers and Finance.' },
+          { _id: 'crm-price-4', question: 'Do we need to buy all 8 AI agents separately?', answer: 'No. The AI Center with 8 specialized Read-only & Proposal-first agents plus Knowledge Base governance is bundled directly starting from the Growth tier.' },
+          { _id: 'crm-price-5', question: 'Can we test LosaCRM with our own sales stages before signing?', answer: 'Absolutely. Book a 30-minute 1:1 demo and bring your current Excel sheet — our team will walk through your exact workflow live inside LosaCRM.' },
+        ],
+      },
+    }
+  }
+
+  return {
+    seo: {
+      title: 'Bảng giá LosaCRM — Chọn gói CRM AI phù hợp quy mô đội ngũ',
+      description: 'Đối chiếu rõ ràng các gói Starter, Growth và Enterprise của LosaCRM. Minh bạch quyền lợi từ Core CRM chống bỏ dở đến 8 Trợ lý AI và 28 quyền RBAC.',
+    },
+    hero: {
+      badge: 'Bảng giá LosaCRM minh bạch · Triển khai linh hoạt',
+      titlePrefix: 'Chọn gói ',
+      titleAccent: 'LosaCRM',
+      titleSuffix: ' phù hợp với quy mô đội ngũ',
+      lead: 'Bắt đầu gọn nhẹ với kỷ luật bán hàng lõi, mở rộng mượt sang 8 Trợ lý AI chuyên trách, đối soát doanh thu chứng từ và quản trị 28 quyền RBAC khi doanh nghiệp tăng trưởng.',
+      proofs: [
+        'Hỗ trợ nhập dữ liệu cũ từ Excel/CSV',
+        'Demo 1:1 theo đúng quy trình doanh nghiệp',
+        'Đào tạo online theo vai trò miễn phí',
+      ],
+      primaryCta: 'Nhận báo giá theo quy mô',
+      secondaryCta: 'Xem các gói dịch vụ',
+      visualCards: [
+        { value: '16 Phân hệ', label: 'CRM, Điều hành & Đối soát' },
+        { value: '8 Trợ lý AI', label: 'Chỉ đọc & Đề xuất an toàn' },
+        { value: '28 Quyền RBAC', label: 'Kiểm soát chặt dữ liệu' },
+      ],
+    },
+    plansMeta: [
+      { teamSize: 'Phù hợp đội 5–15 nhân sự', iconKey: 'starter' },
+      { teamSize: 'Phù hợp đội 15–50 nhân sự', iconKey: 'growth' },
+      { teamSize: 'Từ 50+ nhân sự · Đa chi nhánh', iconKey: 'enterprise' },
+    ],
+    pricing: {
+      ...base.pricing,
+      viewSolutionLabel: 'Khám phá chi tiết tính năng LosaCRM',
+    },
+    planMatrix: {
+      eyebrow: 'MA TRẬN QUYỀN LỢI THEO GÓI',
+      title: 'Chi tiết tính năng giữa Starter, Growth & Enterprise',
+      subtitle: 'Đối chiếu từng phân hệ nghiệp vụ, trợ lý AI, tích hợp đa kênh và mức độ phân quyền trước khi quyết định.',
+      headers: ['Phân hệ / Tính năng', 'Starter', 'Growth', 'Enterprise'],
+      rows: [
+        ['Lead 360°, Pipeline Kanban (L0–L8), Công việc & Sản phẩm', true, true, true],
+        ['4 mẫu quy trình ngành có sẵn & cấu hình Stage Gates', true, true, true],
+        ['Phân hệ Nhu cầu bỏ dở & bảng điểm Theo đến cùng', true, true, true],
+        ['Nhập dữ liệu CSV & phát hiện/gộp Hồ sơ nghi trùng', true, true, true],
+        ['Hộp thư đa kênh, Pancake Chat/POS & đồng bộ Zalo OA', false, true, true],
+        ['Doanh thu xác minh chứng từ & phân bổ kênh Attribution', false, true, true],
+        ['Trung tâm Điều hành, SLA & Tạo quy tắc bằng lời nói', false, true, true],
+        ['Trung tâm 8 Trợ lý AI, Bộ nhớ 6 tầng & Kho tri thức', false, true, true],
+        ['Phân quyền RBAC, Giới hạn chiết khấu & Kill Switch', 'Vai trò cơ bản', 'Phân quyền chuẩn', 'Đủ 28 quyền RBAC'],
+        ['REST API, Webhook, Official Remote MCP & di trú HubSpot', 'Xuất CSV', 'Webhook & API', 'Full API + Remote MCP'],
+        ['Đồng hành triển khai & đào tạo đội ngũ', 'Đào tạo online', 'Cấu hình 1:1 + Đào tạo', 'Kỹ sư triển khai riêng'],
+      ],
+    },
+    marketCompare: {
+      eyebrow: 'SO SÁNH VỚI CÁCH VẬN HÀNH CŨ',
+      title: 'Khác biệt giữa Excel/Zalo, CRM truyền thống và LosaCRM',
+      subtitle: 'Nhìn rõ giá trị thực tế mà LosaCRM + AI mang lại cho cả đội Sales lẫn Ban Giám đốc.',
+    },
+    faq: {
+      eyebrow: 'GIẢI ĐÁP VỀ BẢNG GIÁ CRM',
+      title: 'Câu hỏi thường gặp về chi phí & triển khai LosaCRM',
+      intro: 'Giải đáp nhanh về cách tính chi phí theo quy mô, nâng cấp gói linh hoạt, chuyển dữ liệu cũ và đào tạo đội ngũ.',
+      fallback: [
+        { _id: 'crm-price-1', question: 'Chi phí sử dụng LosaCRM được tính như thế nào?', answer: 'Chi phí được tính linh hoạt theo số lượng tài khoản hoạt động và gói tính năng (Starter, Growth hoặc Enterprise). Bạn chỉ cần để lại quy mô nhân sự để nhận dự toán trọn gói năm đầu minh bạch, không phí ẩn.' },
+        { _id: 'crm-price-2', question: 'Có thể bắt đầu từ gói Starter rồi nâng cấp lên Growth/Enterprise sau không?', answer: 'Hoàn toàn được. Toàn bộ dữ liệu khách hàng, lịch sử chăm sóc và quy trình đều được giữ nguyên khi nâng cấp — chỉ cần mở thêm các phân hệ AI, Đối soát doanh thu hoặc RBAC chuyên sâu.' },
+        { _id: 'crm-price-3', question: 'Phí triển khai có bao gồm hỗ trợ nhập dữ liệu từ Excel và đào tạo không?', answer: 'Có. Đội ngũ Losa hỗ trợ chuẩn hóa file nhập CSV từ Excel, lọc trùng dữ liệu ban đầu và đào tạo online theo từng vai trò (Sales, Quản lý, Kế toán đối soát).' },
+        { _id: 'crm-price-4', question: '8 Trợ lý AI có phải mua rời từng trợ lý không?', answer: 'Không. Trung tâm 8 Trợ lý AI chuyên trách (cơ chế Chỉ đọc & Đề xuất an toàn) cùng Kho tri thức đã được tích hợp sẵn từ gói Growth trở lên.' },
+        { _id: 'crm-price-5', question: 'Doanh nghiệp có được xem Demo bằng quy trình thực tế trước khi chốt gói không?', answer: 'Có. Bạn có thể đặt lịch Demo 1:1 trong 30 phút và gửi trước file Excel/quy trình hiện tại để chuyên gia Losa chạy thử trực tiếp trên hệ thống LosaCRM.' },
       ],
     },
   }

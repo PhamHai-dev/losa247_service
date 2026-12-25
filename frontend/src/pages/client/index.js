@@ -6,4 +6,5 @@ export * from './BlogDetailPage';
 export * from './TagDetailPage';
 export * from './ChatbotSolutionsPage';
 export * from './CrmSolutionsPage';
+export * from './CrmPricingPage';
 export * from './NotFoundPage';

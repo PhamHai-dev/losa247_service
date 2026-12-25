@@ -1663,6 +1663,93 @@
   background: #0f172a;
 }
 
+/* ===== CRM PRICING PAGE (/bang-gia/crm) ===== */
+.crm-pricing-hero {
+  min-height: 540px;
+}
+
+.crm-pricing-core {
+  background: linear-gradient(135deg, #0284c7, #2563eb 58%, #7c3aed);
+}
+
+.crm-plans-grid--top {
+  margin-bottom: 10px;
+}
+
+.crm-plan-card__title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.crm-plan-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #eff6ff;
+  color: var(--crm-royal);
+  flex-shrink: 0;
+}
+
+.crm-plan-card.is-featured .crm-plan-card__icon {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+}
+
+.crm-plan-card__scale {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.crm-plan-card.is-featured .crm-plan-card__scale {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.crm-plan-card__divider {
+  height: 1px;
+  background: var(--crm-line);
+  margin: 0 0 18px;
+}
+
+.crm-compare-wrap--flush {
+  margin-bottom: 0;
+}
+
+.crm-compare-table th.is-center,
+.crm-compare-table td.is-center {
+  text-align: center;
+}
+
+.crm-matrix-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #10b981;
+}
+
+.crm-matrix-none {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+}
+
+.crm-matrix-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--crm-navy);
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1200px) {
   .crm-stepper {

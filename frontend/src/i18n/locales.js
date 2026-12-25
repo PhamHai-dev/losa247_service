@@ -12,6 +12,7 @@ const STATIC_ROUTE_PAIRS = Object.freeze([
   { vi: '/giai-phap/chatbot', en: '/en/solutions/chatbot' },
   { vi: '/giai-phap/crm', en: '/en/solutions/crm' },
   { vi: '/bang-gia', en: '/en/pricing' },
+  { vi: '/bang-gia/crm', en: '/en/pricing/crm' },
   { vi: '/blog', en: '/en/blog' },
   { vi: '/dang-nhap', en: '/en/login' },
   { vi: '/dang-ky', en: '/en/register' },

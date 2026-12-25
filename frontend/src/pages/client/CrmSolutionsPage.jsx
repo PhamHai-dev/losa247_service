@@ -903,7 +903,7 @@ export function CrmSolutionsPage() {
 
           <div className="crm-pricing-foot">
             <p>{data.pricing.footnote}</p>
-            <Link to={localizedPath('/bang-gia')} className="crm-link-btn">
+            <Link to={localizedPath('/bang-gia/crm')} className="crm-link-btn">
               {data.pricing.viewAllPricing} <ArrowRight size={16} />
             </Link>
           </div>

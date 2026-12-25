@@ -2,7 +2,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect, useLayoutEffect } from 'react'
 import { ClientLayout } from './layouts/ClientLayout'
 import { AdminLayout } from './layouts/AdminLayout'
-import { HomePage, BlogPage, BlogDetailPage, ServicesPage, AccountPage, TagDetailPage, CrmSolutionsPage, NotFoundPage } from './pages/client'
+import { HomePage, BlogPage, BlogDetailPage, ServicesPage, AccountPage, TagDetailPage, CrmSolutionsPage, CrmPricingPage, NotFoundPage } from './pages/client'
 import BotcakeClone from './pages/client/ChatbotSolutionsPage'
 // import BroadcastMarketingPage from './pages/client/BroadcastMarketingPage'
 import { LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage, AdminLoginPage } from './pages/auth/AuthPages'
@@ -51,6 +51,8 @@ export default function App() {
           <Route path="en/tag/:slug" element={<TagDetailPage />} />
           <Route path="bang-gia" element={<ServicesPage />} />
           <Route path="en/pricing" element={<ServicesPage />} />
+          <Route path="bang-gia/crm" element={<CrmPricingPage />} />
+          <Route path="en/pricing/crm" element={<CrmPricingPage />} />
           <Route path="tai-khoan" element={<AccountPage />} />
           <Route path="en/account" element={<AccountPage />} />
           <Route path="en/*" element={<NotFoundPage />} />
