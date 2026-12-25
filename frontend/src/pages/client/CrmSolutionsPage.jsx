@@ -4,8 +4,8 @@ import { Modal } from 'antd'
 import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion'
 import {
   AlertTriangle, ArrowRight, Bot, BrainCircuit, Check, CheckCircle2,
-  Clock3, Database, Expand, Layers3, Lock, Play, PlugZap,
-  ShieldCheck, Sparkles, TrendingUp, Users, Workflow, Zap,
+  Clock3, Expand, Layers3, Lock, Play, PlugZap,
+  ShieldCheck, Sparkles, TrendingUp, Workflow, Zap,
 } from 'lucide-react'
 import { useApiQuery } from '../../hooks/useApiQuery'
 import { publicFaqsService } from '../../features/faqs/faqsService'
@@ -43,7 +43,7 @@ function AnimatedMetricValue({ value, prefix = '', suffix = '' }) {
   )
 }
 
-function BrowserFrame({ title, badge, children, onExpand }) {
+function BrowserFrame({ title, badge, children, onExpand, expandLabel = 'Phóng to xem chi tiết' }) {
   return (
     <div className="crm-browser">
       <div className="crm-browser__bar">
@@ -60,7 +60,7 @@ function BrowserFrame({ title, badge, children, onExpand }) {
               type="button"
               className="crm-browser__expand"
               onClick={onExpand}
-              aria-label="Phóng to xem chi tiết"
+              aria-label={expandLabel}
             >
               <Expand size={14} />
             </button>
@@ -150,6 +150,7 @@ export function CrmSolutionsPage() {
   const openImageLightbox = (title, src) => {
     setLightbox({ type: 'image', title, src })
   }
+  const expandLabel = en ? 'Expand fullscreen view' : 'Phóng to xem chi tiết'
 
   return (
     <main className="crm-page">
@@ -184,7 +185,7 @@ export function CrmSolutionsPage() {
               <button
                 id="crm-hero-demo-btn"
                 type="button"
-                className="csp-btn csp-btn--primary"
+                className="crm-btn crm-btn--primary"
                 onClick={openLeadModal}
               >
                 {data.hero.primaryCta} <ArrowRight size={17} />
@@ -192,7 +193,7 @@ export function CrmSolutionsPage() {
               <button
                 id="crm-hero-journey-btn"
                 type="button"
-                className="csp-btn csp-btn--outline"
+                className="crm-btn crm-btn--outline"
                 onClick={() => document.getElementById('crm-journey')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 {data.hero.secondaryCta}
@@ -209,6 +210,7 @@ export function CrmSolutionsPage() {
             <BrowserFrame
               title={data.hero.browserTitle}
               badge={data.hero.livePill}
+              expandLabel={expandLabel}
               onExpand={() => openVideoLightbox(data.hero.watchLiveLabel, CRM_VIDEOS.liveWalkthrough, CRM_IMAGES.dashboard)}
             >
               <video
@@ -308,18 +310,19 @@ export function CrmSolutionsPage() {
               </div>
               <BrowserFrame
                 title={`LosaCRM · ${activePain.tag}`}
+                expandLabel={expandLabel}
                 onExpand={() => (
                   painShowVideo
-                    ? openVideoLightbox(data.pains.videoToggle, CRM_VIDEOS.zeroLeakage, CRM_IMAGES.unfinished)
+                    ? openVideoLightbox(activePain.title, activePain.video || CRM_VIDEOS.zeroLeakage, activePain.image)
                     : openImageLightbox(activePain.title, activePain.image)
                 )}
               >
                 {painShowVideo ? (
                   <video
-                    key="pain-video"
+                    key={`pain-video-${activePain.id}`}
                     className="crm-media-video"
-                    src={CRM_VIDEOS.zeroLeakage}
-                    poster={CRM_IMAGES.unfinished}
+                    src={activePain.video || CRM_VIDEOS.zeroLeakage}
+                    poster={activePain.image}
                     autoPlay
                     muted
                     loop
@@ -373,6 +376,7 @@ export function CrmSolutionsPage() {
               <BrowserFrame
                 title="LosaCRM · 6-Step Lead-to-Deal Flow"
                 badge="HD 20fps"
+                expandLabel={expandLabel}
                 onExpand={() => openVideoLightbox(data.journey.modeVideo, CRM_VIDEOS.leadToDeal, CRM_IMAGES.leadsList)}
               >
                 <video
@@ -443,6 +447,7 @@ export function CrmSolutionsPage() {
                 <div className="crm-journey-stage__media">
                   <BrowserFrame
                     title={`LosaCRM · ${activeJourneyStep.step} ${activeJourneyStep.title}`}
+                    expandLabel={expandLabel}
                     onExpand={() => openImageLightbox(activeJourneyStep.title, activeJourneyStep.image)}
                   >
                     <img
@@ -498,6 +503,7 @@ export function CrmSolutionsPage() {
             <BrowserFrame
               title="LosaCRM · Revenue Intelligence & Funnel Analytics"
               badge="Verified Cash"
+              expandLabel={expandLabel}
               onExpand={() => openVideoLightbox(data.impact.videoTitle, CRM_VIDEOS.revenueReports, CRM_IMAGES.revenue)}
             >
               <video
@@ -569,7 +575,7 @@ export function CrmSolutionsPage() {
                 </div>
                 <button
                   type="button"
-                  className="csp-btn csp-btn--outline crm-cap-detail__cta"
+                  className="crm-btn crm-btn--outline crm-cap-detail__cta"
                   onClick={openLeadModal}
                 >
                   {data.capabilities.ctaLabel} <ArrowRight size={15} />
@@ -587,6 +593,7 @@ export function CrmSolutionsPage() {
 
               <BrowserFrame
                 title={`LosaCRM · ${activeCap.kicker}`}
+                expandLabel={expandLabel}
                 onExpand={() => openImageLightbox(activeCap.title, activeCap.image)}
               >
                 <img
@@ -637,6 +644,7 @@ export function CrmSolutionsPage() {
             <BrowserFrame
               title={`LosaCRM AI Center · ${activeAiView.label}`}
               badge="6-Layer Memory"
+              expandLabel={expandLabel}
               onExpand={() => (
                 activeAiView.type === 'video'
                   ? openVideoLightbox(activeAiView.label, activeAiView.src, activeAiView.poster)
@@ -690,7 +698,7 @@ export function CrmSolutionsPage() {
             <Link
               id="crm-crosssell-chatbot-link"
               to={localizedPath('/giai-phap/chatbot')}
-              className="csp-btn csp-btn--light"
+              className="crm-btn crm-btn--light"
             >
               {en ? 'Explore AI Chatbot' : 'Xem Giải pháp Chatbot AI'} <ArrowRight size={16} />
             </Link>
@@ -754,6 +762,7 @@ export function CrmSolutionsPage() {
             <div className="crm-industry-panel__media">
               <BrowserFrame
                 title={`LosaCRM Settings · ${activeIndustry.name}`}
+                expandLabel={expandLabel}
                 onExpand={() => openImageLightbox(activeIndustry.name, activeIndustry.image)}
               >
                 <img
@@ -776,7 +785,7 @@ export function CrmSolutionsPage() {
             <button
               id="crm-mid-demo-btn"
               type="button"
-              className="csp-btn csp-btn--primary"
+              className="crm-btn crm-btn--primary"
               onClick={openLeadModal}
             >
               {data.industries.midCtaBtn} <ArrowRight size={17} />
@@ -817,6 +826,7 @@ export function CrmSolutionsPage() {
             <BrowserFrame
               title="LosaCRM · Integrations Marketplace (9 Platforms + API / Remote MCP)"
               badge="Official Remote MCP"
+              expandLabel={expandLabel}
               onExpand={() => openImageLightbox('LosaCRM Integrations Hub', CRM_IMAGES.integrations)}
             >
               <img
@@ -882,7 +892,7 @@ export function CrmSolutionsPage() {
                 </ul>
                 <button
                   type="button"
-                  className={`csp-btn ${plan.featured ? 'csp-btn--primary' : 'csp-btn--outline'} crm-plan-card__btn`}
+                  className={`crm-btn ${plan.featured ? 'crm-btn--primary' : 'crm-btn--outline'} crm-plan-card__btn`}
                   onClick={openLeadModal}
                 >
                   {plan.cta} <ArrowRight size={16} />
@@ -972,6 +982,7 @@ export function CrmSolutionsPage() {
               <BrowserFrame
                 title="LosaCRM Settings · 28-Permission RBAC & Governance"
                 badge="RBAC 28"
+                expandLabel={expandLabel}
                 onExpand={() => (
                   securityShowVideo
                     ? openVideoLightbox(data.rollout.videoBtn, CRM_VIDEOS.integrationsGov, CRM_IMAGES.rbac)
@@ -1036,7 +1047,7 @@ export function CrmSolutionsPage() {
           <div className="crm-cases-cta">
             <button
               type="button"
-              className="csp-btn csp-btn--outline"
+              className="crm-btn crm-btn--outline"
               onClick={() => openVideoLightbox(data.cases.liveDemoCta, CRM_VIDEOS.liveWalkthrough, CRM_IMAGES.dashboard)}
             >
               <Play size={16} /> {data.cases.liveDemoCta}
